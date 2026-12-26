@@ -1,0 +1,143 @@
+{
+  "question": "请计算 (1280 * 0.85 + 60) / 2 等于多少？",
+  "session_id": null,
+  "resolved_query": "请计算 (1280 * 0.85 + 60) / 2 等于多少？",
+  "answer": "计算结果是 574",
+  "answer_mode": "llm_agent",
+  "route": "agent",
+  "citations": [],
+  "evidence": [
+    {
+      "chunk_id": "chk_166235757613",
+      "doc_id": "doc_233de60843",
+      "title": "员工假期与考勤制度",
+      "source": "02-leave-and-attendance.md",
+      "heading": "员工假期与考勤制度 > 年假",
+      "text": "员工入职满一年但不满十年，每年享有 5 天年假；入职满十年但不满二十年，每年享有 10 天年假；入职满二十年，每年享有 15 天年假。年假以自然年为单位计算。\n\n年假不结转至下一自然年。确因公司项目原因未休完的，经部门负责人和人力资源部批准，可延至次年 3 月 31 日前使用，逾期不折算为现金。",
+      "ordinal": 0,
+      "bm25_rank": 0,
+      "vector_rank": null,
+      "bm25_score": 3.14684,
+      "vector_score": 0.0,
+      "score": 0.00902,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_43d39969f077",
+      "doc_id": "doc_e44b378512",
+      "title": "新员工入职指南",
+      "source": "06-onboarding-guide.md",
+      "heading": "新员工入职指南 > 试用期与转正",
+      "text": "试用期一般为 3 个月，研发岗位为 6 个月。试用期结束前 10 个工作日，员工应在 OA 提交转正申请，并附 30/60/90 天目标完成情况。直属主管和部门负责人应在 5 个工作日内完成评价，人力资源部复核后发出转正结果。",
+      "ordinal": 3,
+      "bm25_rank": 1,
+      "vector_rank": null,
+      "bm25_score": 3.0603,
+      "vector_score": 0.0,
+      "score": 0.00887,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_ed98be8ea1c1",
+      "doc_id": "doc_e44b378512",
+      "title": "新员工入职指南",
+      "source": "06-onboarding-guide.md",
+      "heading": "新员工入职指南 > 入职第一天",
+      "text": "新员工应在入职当天 9:30 到前台报到。人力资源部会办理工牌，发放办公电脑，并开通邮箱、OA、即时通讯和代码仓库账号；直属主管会安排一名导师（Buddy），并在入职 3 个工作日内与员工共同制定 30/60/90 天目标。\n\n尚未取得工牌前，员工应在前台登记后由导师或招聘专员陪同进入办公区。",
+      "ordinal": 1,
+      "bm25_rank": 2,
+      "vector_rank": null,
+      "bm25_score": 2.6865,
+      "vector_score": 0.0,
+      "score": 0.00873,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_4ec2f182f039",
+      "doc_id": "doc_fb16c177f3",
+      "title": "10-training-catalog",
+      "source": "10-training-catalog.xlsx",
+      "heading": "工作表：新员工必修课",
+      "text": "培训项目 | 课程 | 学时 | 完成时限 | 负责部门\n新员工必修培训 | 信息安全基础 | 2 | 入职 30 天内 | 信息安全团队\n新员工必修培训 | 产品概览 | 1.5 | 入职 30 天内 | 产品部\n新员工必修培训 | 研发规范 | 2 | 入职 30 天内 | 研发效能部\n新员工必修培训 | 合规与商业行为 | 1 | 入职 30 天内 | 法务合规部\n说明 | 新员工必修培训须在入职 30 天内全部完成，未按期完成将暂停代码仓库权限。",
+      "ordinal": 0,
+      "bm25_rank": 3,
+      "vector_rank": null,
+      "bm25_score": 1.99086,
+      "vector_score": 0.0,
+      "score": 0.00859,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_c6dd57e1b31e",
+      "doc_id": "doc_ed67c483ee",
+      "title": "11-quarterly-townhall",
+      "source": "11-quarterly-townhall.pptx",
+      "heading": "第 2 页",
+      "text": "时间与形式\n每季度最后一个月（3 月、6 月、9 月、12 月）的最后一个周五 15:00 至 16:30 举行季度全员会。\n如遇法定节假日，则提前至前一个工作日同一时间。\n线下主会场在杭州总部三楼培训室，其他办公室同步直播。",
+      "ordinal": 1,
+      "bm25_rank": 4,
+      "vector_rank": null,
+      "bm25_score": 1.64679,
+      "vector_score": 0.0,
+      "score": 0.00846,
+      "ref": null
+    }
+  ],
+  "web_results": [],
+  "retrieval": {
+    "coverage": 0.375,
+    "lexical_sufficient": false,
+    "sufficient": false,
+    "reason": "关键词覆盖不足（38%），缺少：0.85, 1280, 2, 等于, 请计",
+    "returned": 5,
+    "top_k": 5
+  },
+  "trace": [
+    {
+      "step": 1,
+      "kind": "retrieve",
+      "label": "混合检索",
+      "detail": "召回 5 个片段；关键词覆盖不足（38%），缺少：0.85, 1280, 2, 等于, 请计",
+      "duration_ms": 1.85,
+      "data": {
+        "top_k": 5,
+        "returned": 5,
+        "coverage": 0.375,
+        "sufficient": false,
+        "matched_units": 3,
+        "query_units": 8
+      }
+    },
+    {
+      "step": 2,
+      "kind": "action",
+      "label": "工具 · 安全计算器",
+      "detail": "(1280*0.85+60)/2 = 574",
+      "duration_ms": 7831.85,
+      "data": {
+        "tool": "calculator",
+        "input": {
+          "expression": "(1280*0.85+60)/2"
+        },
+        "reason": "需要调用安全计算器工具进行计算",
+        "ok": true,
+        "observation": "{\"expression\": \"(1280*0.85+60)/2\", \"result\": 574, \"display\": \"574\"}"
+      }
+    },
+    {
+      "step": 3,
+      "kind": "answer",
+      "label": "Agent 汇总回答",
+      "detail": "在第 2 步调用 final",
+      "duration_ms": 3143.29
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-12-26T08:09:33+00:00",
+  "timing_ms": {
+    "total": 11011.24,
+    "retrieval": 1.85,
+    "llm": 10974.99,
+    "tool": 0.16
+  }
+}

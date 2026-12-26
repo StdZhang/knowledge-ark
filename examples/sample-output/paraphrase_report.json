@@ -1,0 +1,489 @@
+{
+  "generated_at": "2026-12-26T08:09:07+00:00",
+  "settings": {
+    "llm_provider": "extractive",
+    "llm_model": null,
+    "embedding": "本地哈希向量 · 384 维",
+    "top_k": 5,
+    "bm25_weight": 0.55,
+    "vector_weight": 0.45
+  },
+  "metrics": {
+    "total": 18,
+    "passed": 18,
+    "pass_rate": 1.0,
+    "answerable": 16,
+    "refusal": 2,
+    "retrieval_hit_rate": 1.0,
+    "term_hit_rate": 1.0,
+    "citation_rate": 1.0,
+    "refusal_accuracy": 1.0,
+    "avg_latency_ms": 1.82
+  },
+  "cases": [
+    {
+      "id": "p01",
+      "question": "刚入职满一年的员工能休多少天带薪年休假？",
+      "expect_refusal": false,
+      "expected_source": "02-leave-and-attendance.md",
+      "expected_terms": [
+        "5 天"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《员工假期与考勤制度》中的相关内容：\n- 员工入职满一年但不满十年，每年享有 5 天年假； [1]\n- 入职满十年但不满二十年，每年享有 10 天年假； [1]",
+      "sources": [
+        "02-leave-and-attendance.md",
+        "06-onboarding-guide.md",
+        "06-onboarding-guide.md",
+        "02-leave-and-attendance.md",
+        "11-quarterly-townhall.pptx"
+      ],
+      "timing_ms": 2.67
+    },
+    {
+      "id": "p02",
+      "question": "病假是带薪的吗，一年可以请多少天？",
+      "expect_refusal": false,
+      "expected_source": "02-leave-and-attendance.md",
+      "expected_terms": [
+        "10 天"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《员工假期与考勤制度》中的相关内容：\n- 员工每年享有 10 天带薪病假。 [1]\n- 请病假 1 个工作日以内的，应先告知直属主管； [1]",
+      "sources": [
+        "02-leave-and-attendance.md",
+        "11-quarterly-townhall.pptx",
+        "02-leave-and-attendance.md",
+        "02-leave-and-attendance.md",
+        "11-quarterly-townhall.pptx"
+      ],
+      "timing_ms": 1.63
+    },
+    {
+      "id": "p03",
+      "question": "在北京出差住酒店，一晚最多能报多少钱？",
+      "expect_refusal": false,
+      "expected_source": "03-travel-expenses.md",
+      "expected_terms": [
+        "600 元"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《差旅与费用报销制度》中的相关内容：\n- 北京、上海、广州、深圳等一线城市，每人每晚住宿费上限为 600 元； [1]\n- 新一线城市和省会城市每人每晚住宿费上限为 450 元； [1]",
+      "sources": [
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "10-training-catalog.xlsx"
+      ],
+      "timing_ms": 1.69
+    },
+    {
+      "id": "p04",
+      "question": "出差吃饭补贴每天多少？",
+      "expect_refusal": false,
+      "expected_source": "03-travel-expenses.md",
+      "expected_terms": [
+        "80 元"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《差旅与费用报销制度》中的相关内容：\n- 出差期间按自然日发放餐补，标准为每人每天 80 元。 [1]",
+      "sources": [
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "03-travel-expenses.md"
+      ],
+      "timing_ms": 1.76
+    },
+    {
+      "id": "p05",
+      "question": "出差结束后多久要把报销单交上去？",
+      "expect_refusal": false,
+      "expected_source": "03-travel-expenses.md",
+      "expected_terms": [
+        "15 个工作日"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《差旅与费用报销制度》中的相关内容：\n- 员工应在出差结束后 15 个工作日内在 OA 提交报销申请，并上传合规发票和行程单。 [1]",
+      "sources": [
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "01-employee-handbook.md"
+      ],
+      "timing_ms": 1.7
+    },
+    {
+      "id": "p06",
+      "question": "在家办公一个月最多能申请几天？",
+      "expect_refusal": false,
+      "expected_source": "01-employee-handbook.md",
+      "expected_terms": [
+        "2 天"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《星禾科技员工手册》中的相关内容：\n- 员工每月可申请最多 2 天远程办公，需提前 1 个工作日获得直属主管批准。 [1]",
+      "sources": [
+        "01-employee-handbook.md",
+        "11-quarterly-townhall.pptx",
+        "02-leave-and-attendance.md",
+        "05-information-security.md",
+        "04-procurement-and-contracts.md"
+      ],
+      "timing_ms": 1.81
+    },
+    {
+      "id": "p07",
+      "question": "公司买东西达到多少钱就要货比三家？",
+      "expect_refusal": false,
+      "expected_source": "04-procurement-and-contracts.md",
+      "expected_terms": [
+        "5,000 元"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《采购与合同管理制度》中的相关内容：\n- 单笔采购金额达到 5,000 元及以上的，须取得至少 3 家供应商的有效报价并进行比价。 [1]\n- 单笔采购金额达到 50,000 元及以上的，还须提交采购委员会评审，技术、财务和法务会签。 [1]",
+      "sources": [
+        "04-procurement-and-contracts.md",
+        "04-procurement-and-contracts.md",
+        "00-about-company.md",
+        "00-about-company.md",
+        "04-procurement-and-contracts.md"
+      ],
+      "timing_ms": 1.52
+    },
+    {
+      "id": "p08",
+      "question": "发现口令外泄第一反应该做什么？",
+      "expect_refusal": false,
+      "expected_source": "05-information-security.md",
+      "expected_terms": [
+        "停用相关会话",
+        "修改密码"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《信息安全与保密制度》中的相关内容：\n- 发现密码泄露后，应立即停用相关会话并修改密码，同时通过信息安全热线或邮箱 security@xinghe.example 报告信息安全团队。 [1]",
+      "sources": [
+        "05-information-security.md",
+        "05-information-security.md",
+        "05-information-security.md",
+        "00-about-company.md",
+        "07-project-delivery.md"
+      ],
+      "timing_ms": 1.79
+    },
+    {
+      "id": "p09",
+      "question": "外来人员进研发区要办什么手续？",
+      "expect_refusal": false,
+      "expected_source": "05-information-security.md",
+      "expected_terms": [
+        "登记",
+        "佩戴访客证",
+        "全程陪同"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《信息安全与保密制度》中的相关内容：\n- 访客进入研发区须在前台登记，由接待员工领取并佩戴访客证，且全程陪同。 [1]",
+      "sources": [
+        "05-information-security.md",
+        "01-employee-handbook.md",
+        "04-procurement-and-contracts.md",
+        "10-training-catalog.xlsx",
+        "00-about-company.md"
+      ],
+      "timing_ms": 1.48
+    },
+    {
+      "id": "p10",
+      "question": "新人第一天报到要开通哪些账号？",
+      "expect_refusal": false,
+      "expected_source": "06-onboarding-guide.md",
+      "expected_terms": [
+        "工牌",
+        "OA",
+        "代码仓库账号"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《新员工入职指南》中的相关内容：\n- 人力资源部会办理工牌，发放办公电脑，并开通邮箱、OA、即时通讯和代码仓库账号； [1]\n- 新员工须在第一周内完成信息安全培训、合规培训和产品概览。 [2]",
+      "sources": [
+        "06-onboarding-guide.md",
+        "06-onboarding-guide.md",
+        "06-onboarding-guide.md",
+        "10-training-catalog.xlsx",
+        "06-onboarding-guide.md"
+      ],
+      "timing_ms": 2.34
+    },
+    {
+      "id": "p11",
+      "question": "A级项目做完以后几天内要复盘？",
+      "expect_refusal": false,
+      "expected_source": "07-project-delivery.md",
+      "expected_terms": [
+        "10 个工作日"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《项目交付与变更管理办法》中的相关内容：\n- A 级项目结项后 10 个工作日内完成复盘，B 级和 C 级项目结项后 5 个工作日内完成复盘。 [1]",
+      "sources": [
+        "07-project-delivery.md",
+        "07-project-delivery.md",
+        "07-project-delivery.md",
+        "07-project-delivery.md",
+        "07-project-delivery.md"
+      ],
+      "timing_ms": 1.86
+    },
+    {
+      "id": "p12",
+      "question": "每季度的全员大会通常是什么时候开？",
+      "expect_refusal": false,
+      "expected_source": "11-quarterly-townhall.pptx",
+      "expected_terms": [
+        "最后一个周五",
+        "15:00"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《11-quarterly-townhall》中的相关内容：\n- 季度全员会安排星禾科技 · 行政管理部每季度一次，让信息在组织内对齐。 [1]\n- 时间与形式每季度最后一个月（3 月、6 月、9 月、12 月）的最后一个周五 15:00 至 16:30 举行季度全员会。 [2]",
+      "sources": [
+        "11-quarterly-townhall.pptx",
+        "11-quarterly-townhall.pptx",
+        "11-quarterly-townhall.pptx",
+        "00-about-company.md",
+        "11-quarterly-townhall.pptx"
+      ],
+      "timing_ms": 1.53
+    },
+    {
+      "id": "p13",
+      "question": "因航班晚点超过 4 小时，改签费怎么报？",
+      "expect_refusal": false,
+      "expected_source": "12-travel-irregularities.pdf",
+      "expected_terms": [
+        "航空公司证明",
+        "航班异常"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《12-travel-irregularities》中的相关内容：\n- 出差期间因航班延误超过 4 小时或航班取消产生的合理改签费、必要的一晚住宿费和往返机场交通费，可凭航空公司证明和合规票据报销，不受住宿分级上限限制，但须在报销单中注明“航班异常”。 [1]",
+      "sources": [
+        "12-travel-irregularities.pdf",
+        "10-training-catalog.xlsx",
+        "03-travel-expenses.md",
+        "02-leave-and-attendance.md",
+        "07-project-delivery.md"
+      ],
+      "timing_ms": 3.0
+    },
+    {
+      "id": "p14",
+      "question": "外部学习每人一年最多能报销多少钱？",
+      "expect_refusal": false,
+      "expected_source": "10-training-catalog.xlsx",
+      "expected_terms": [
+        "3000 元"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《10-training-catalog》中的相关内容：\n- 报销上限 | 每人每年 3000 元 [1]",
+      "sources": [
+        "10-training-catalog.xlsx",
+        "03-travel-expenses.md",
+        "03-travel-expenses.md",
+        "06-onboarding-guide.md",
+        "03-travel-expenses.md"
+      ],
+      "timing_ms": 1.76
+    },
+    {
+      "id": "p15",
+      "question": "上班晚到会被扣钱吗？",
+      "expect_refusal": false,
+      "expected_source": "02-leave-and-attendance.md",
+      "expected_terms": [
+        "0.5 天事假"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《员工假期与考勤制度》中的相关内容：\n- 迟到或早退 30 分钟以内，每次按 0.5 天事假处理； [1]\n- 迟到或早退超过 30 分钟，每次按 1 天事假处理。 [1]",
+      "sources": [
+        "02-leave-and-attendance.md",
+        "12-travel-irregularities.pdf",
+        "02-leave-and-attendance.md",
+        "02-leave-and-attendance.md",
+        "04-procurement-and-contracts.md"
+      ],
+      "timing_ms": 2.44
+    },
+    {
+      "id": "p16",
+      "question": "谢谢你，那年假有几天？",
+      "expect_refusal": false,
+      "expected_source": "02-leave-and-attendance.md",
+      "expected_terms": [
+        "5 天"
+      ],
+      "retrieval_hit": true,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": true,
+      "passed": true,
+      "reason": "通过",
+      "route": "rag",
+      "answer_mode": "extractive_rag",
+      "answer": "根据《员工假期与考勤制度》中的相关内容：\n- 员工入职满一年但不满十年，每年享有 5 天年假； [1]\n- 入职满十年但不满二十年，每年享有 10 天年假； [1]",
+      "sources": [
+        "02-leave-and-attendance.md"
+      ],
+      "timing_ms": 1.33
+    },
+    {
+      "id": "p17",
+      "question": "公司在月球上建办公楼了吗？",
+      "expect_refusal": true,
+      "expected_source": null,
+      "expected_terms": [],
+      "retrieval_hit": null,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": false,
+      "passed": true,
+      "reason": "正确拒答",
+      "route": "insufficient",
+      "answer_mode": "insufficient",
+      "answer": "手头的资料里没找到相关内容，我就不乱猜了。你可以换个更具体的说法，或者把相关文件补进来再问我。",
+      "sources": [
+        "00-about-company.md",
+        "09-office-supplies.docx",
+        "09-office-supplies.docx",
+        "09-office-supplies.docx",
+        "00-about-company.md"
+      ],
+      "timing_ms": 1.32
+    },
+    {
+      "id": "p18",
+      "question": "董事长的星座和血型是什么？",
+      "expect_refusal": true,
+      "expected_source": null,
+      "expected_terms": [],
+      "retrieval_hit": null,
+      "terms_ok": true,
+      "missing_terms": [],
+      "cited": false,
+      "passed": true,
+      "reason": "正确拒答",
+      "route": "insufficient",
+      "answer_mode": "insufficient",
+      "answer": "手头的资料里没找到相关内容，我就不乱猜了。你可以换个更具体的说法，或者把相关文件补进来再问我。",
+      "sources": [
+        "11-quarterly-townhall.pptx",
+        "03-travel-expenses.md"
+      ],
+      "timing_ms": 1.12
+    }
+  ]
+}

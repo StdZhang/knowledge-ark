@@ -1,0 +1,18 @@
+{"id":"p01","question":"刚入职满一年的员工能休多少天带薪年休假？","expected_source":"02-leave-and-attendance.md","expected_terms":["5 天"]}
+{"id":"p02","question":"病假是带薪的吗，一年可以请多少天？","expected_source":"02-leave-and-attendance.md","expected_terms":["10 天"]}
+{"id":"p03","question":"在北京出差住酒店，一晚最多能报多少钱？","expected_source":"03-travel-expenses.md","expected_terms":["600 元"]}
+{"id":"p04","question":"出差吃饭补贴每天多少？","expected_source":"03-travel-expenses.md","expected_terms":["80 元"]}
+{"id":"p05","question":"出差结束后多久要把报销单交上去？","expected_source":"03-travel-expenses.md","expected_terms":["15 个工作日"]}
+{"id":"p06","question":"在家办公一个月最多能申请几天？","expected_source":"01-employee-handbook.md","expected_terms":["2 天"]}
+{"id":"p07","question":"公司买东西达到多少钱就要货比三家？","expected_source":"04-procurement-and-contracts.md","expected_terms":["5,000 元"]}
+{"id":"p08","question":"发现口令外泄第一反应该做什么？","expected_source":"05-information-security.md","expected_terms":["停用相关会话","修改密码"]}
+{"id":"p09","question":"外来人员进研发区要办什么手续？","expected_source":"05-information-security.md","expected_terms":["登记","佩戴访客证","全程陪同"]}
+{"id":"p10","question":"新人第一天报到要开通哪些账号？","expected_source":"06-onboarding-guide.md","expected_terms":["工牌","OA","代码仓库账号"]}
+{"id":"p11","question":"A级项目做完以后几天内要复盘？","expected_source":"07-project-delivery.md","expected_terms":["10 个工作日"]}
+{"id":"p12","question":"每季度的全员大会通常是什么时候开？","expected_source":"11-quarterly-townhall.pptx","expected_terms":["最后一个周五","15:00"]}
+{"id":"p13","question":"因航班晚点超过 4 小时，改签费怎么报？","expected_source":"12-travel-irregularities.pdf","expected_terms":["航空公司证明","航班异常"]}
+{"id":"p14","question":"外部学习每人一年最多能报销多少钱？","expected_source":"10-training-catalog.xlsx","expected_terms":["3000 元"]}
+{"id":"p15","question":"上班晚到会被扣钱吗？","expected_source":"02-leave-and-attendance.md","expected_terms":["0.5 天事假"]}
+{"id":"p16","question":"谢谢你，那年假有几天？","expected_source":"02-leave-and-attendance.md","expected_terms":["5 天"]}
+{"id":"p17","question":"公司在月球上建办公楼了吗？","expect_refusal":true}
+{"id":"p18","question":"董事长的星座和血型是什么？","expect_refusal":true}

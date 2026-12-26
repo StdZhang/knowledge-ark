@@ -1,0 +1,46 @@
+{
+  "question": "老板让我周末加班，我该怎么拒绝？",
+  "session_id": null,
+  "resolved_query": "老板让我周末加班，我该怎么拒绝？",
+  "answer": "可以委婉地说：“最近手头的工作挺多的，周末还是先调整一下，等下周再加班吧。”",
+  "answer_mode": "llm_chat",
+  "route": "chat",
+  "citations": [],
+  "evidence": [],
+  "web_results": [],
+  "retrieval": {
+    "coverage": 0.0,
+    "lexical_sufficient": false,
+    "sufficient": false,
+    "reason": "日常话题，不检索知识库",
+    "returned": 0,
+    "top_k": 5
+  },
+  "trace": [
+    {
+      "step": 1,
+      "kind": "intent",
+      "label": "切换为日常对话",
+      "detail": "知识库证据不足；判断为“日常话题”，不按企业制度问题拒答",
+      "duration_ms": 0.0,
+      "data": {
+        "intent": "general"
+      }
+    },
+    {
+      "step": 2,
+      "kind": "answer",
+      "label": "日常对话",
+      "detail": "识别为“日常话题”，由通用对话模型自然回复",
+      "duration_ms": 3104.66
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-12-26T08:09:17+00:00",
+  "timing_ms": {
+    "total": 3104.95,
+    "retrieval": 0.0,
+    "llm": 3104.66,
+    "tool": 0.0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "query": "年假 天数",
+  "hits": [
+    {
+      "chunk_id": "chk_166235757613",
+      "doc_id": "doc_233de60843",
+      "title": "员工假期与考勤制度",
+      "source": "02-leave-and-attendance.md",
+      "heading": "员工假期与考勤制度 > 年假",
+      "text": "员工入职满一年但不满十年，每年享有 5 天年假；入职满十年但不满二十年，每年享有 10 天年假；入职满二十年，每年享有 15 天年假。年假以自然年为单位计算。\n\n年假不结转至下一自然年。确因公司项目原因未休完的，经部门负责人和人力资源部批准，可延至次年 3 月 31 日前使用，逾期不折算为现金。",
+      "ordinal": 0,
+      "bm25_rank": 0,
+      "vector_rank": 0,
+      "bm25_score": 6.85018,
+      "vector_score": 0.14545,
+      "score": 0.01639,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_576491fded9f",
+      "doc_id": "doc_233de60843",
+      "title": "员工假期与考勤制度",
+      "source": "02-leave-and-attendance.md",
+      "heading": "员工假期与考勤制度 > 婚假、产假与陪产假",
+      "text": "员工依法享受婚假、产假和陪产假。相关申请须至少提前 5 个工作日在 OA 提交，并附结婚证或医院证明等材料。具体天数按国家和工作地规定执行。",
+      "ordinal": 4,
+      "bm25_rank": 1,
+      "vector_rank": null,
+      "bm25_score": 3.87736,
+      "vector_score": 0.0,
+      "score": 0.00887,
+      "ref": null
+    }
+  ]
+}

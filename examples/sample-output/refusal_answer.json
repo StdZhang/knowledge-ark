@@ -1,0 +1,127 @@
+{
+  "question": "公司是否在火星设有研发中心？",
+  "session_id": null,
+  "resolved_query": "公司是否在火星设有研发中心？",
+  "answer": "手头的资料里没找到相关内容，我就不乱猜了。你可以换个更具体的说法，或者把相关文件补进来再问我。",
+  "answer_mode": "insufficient",
+  "route": "insufficient",
+  "citations": [],
+  "evidence": [
+    {
+      "chunk_id": "chk_23e7b0b48cd9",
+      "doc_id": "doc_fb0c5b643f",
+      "title": "星禾科技公司概况",
+      "source": "00-about-company.md",
+      "heading": "星禾科技公司概况 > 公司简介",
+      "text": "星禾科技是一家专注于工业数据智能的虚构企业，总部位于杭州，在上海、深圳和成都设有办公室。公司约有 420 名员工，设有产品、研发、交付、市场、销售、财务和人力资源等部门。",
+      "ordinal": 1,
+      "bm25_rank": 0,
+      "vector_rank": 0,
+      "bm25_score": 10.00562,
+      "vector_score": 0.217,
+      "score": 0.01639,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_ec5c09efff85",
+      "doc_id": "doc_fb0c5b643f",
+      "title": "星禾科技公司概况",
+      "source": "00-about-company.md",
+      "heading": "星禾科技公司概况 > 文档约定",
+      "text": "制度中的“工作日”指法定工作日，不含周末和法定节假日；“直属主管”指员工在组织架构中的直接汇报对象；“OA”指公司统一的办公自动化系统。若演示条款与真实法律法规不一致，应以真实法律法规和正式劳动合同为准。",
+      "ordinal": 3,
+      "bm25_rank": 6,
+      "vector_rank": 1,
+      "bm25_score": 1.84317,
+      "vector_score": 0.15043,
+      "score": 0.01547,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_ddf04b2d6d2a",
+      "doc_id": "doc_ddac1de396",
+      "title": "星禾科技员工手册",
+      "source": "01-employee-handbook.md",
+      "heading": "星禾科技员工手册 > 入职与试用",
+      "text": "新员工入职时由人力资源部办理入职手续并签订劳动合同。试用期一般为 3 个月，研发岗位为 6 个月。试用期结束前 10 个工作日，员工应在 OA 提交转正申请，由直属主管、部门负责人和人力资源部共同评审。",
+      "ordinal": 0,
+      "bm25_rank": 3,
+      "vector_rank": 7,
+      "bm25_score": 2.27503,
+      "vector_score": 0.10572,
+      "score": 0.01521,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_ba4b5d02df29",
+      "doc_id": "doc_fb0c5b643f",
+      "title": "星禾科技公司概况",
+      "source": "00-about-company.md",
+      "heading": "星禾科技公司概况 > 知识库范围",
+      "text": "这套资料收录了员工手册、假期与考勤、差旅报销、采购合同、信息安全、新员工入职和项目交付等制度。遇到公司内部流程问题时，可以先在这里检索，再打开引用的原文核对。",
+      "ordinal": 2,
+      "bm25_rank": 5,
+      "vector_rank": 6,
+      "bm25_score": 1.93808,
+      "vector_score": 0.11637,
+      "score": 0.01505,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_0ce78aa474c5",
+      "doc_id": "doc_fb0c5b643f",
+      "title": "星禾科技公司概况",
+      "source": "00-about-company.md",
+      "heading": "星禾科技公司概况",
+      "text": "> 本知识库是“知源 Knowledge Ark”项目的演示语料。星禾科技及全部制度均为虚构，仅用于展示 RAG 与 Agent 工作流，不构成真实企业制度或法律意见。",
+      "ordinal": 0,
+      "bm25_rank": 7,
+      "vector_rank": 4,
+      "bm25_score": 1.79658,
+      "vector_score": 0.1352,
+      "score": 0.01501,
+      "ref": null
+    }
+  ],
+  "web_results": [],
+  "retrieval": {
+    "coverage": 0.7778,
+    "lexical_sufficient": false,
+    "sufficient": false,
+    "reason": "词组覆盖不足（30%），缺少：中心, 发中, 司在, 在火, 星设, 有研, 火星",
+    "returned": 5,
+    "top_k": 5
+  },
+  "trace": [
+    {
+      "step": 1,
+      "kind": "retrieve",
+      "label": "混合检索",
+      "detail": "召回 5 个片段；词组覆盖不足（30%），缺少：中心, 发中, 司在, 在火, 星设, 有研, 火星",
+      "duration_ms": 6.17,
+      "data": {
+        "top_k": 5,
+        "returned": 5,
+        "coverage": 0.7778,
+        "sufficient": false,
+        "matched_units": 7,
+        "query_units": 9
+      }
+    },
+    {
+      "step": 2,
+      "kind": "answer",
+      "label": "证据不足，拒绝猜测",
+      "detail": "词组覆盖不足（30%），缺少：中心, 发中, 司在, 在火, 星设, 有研, 火星",
+      "duration_ms": 0.0
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-12-26T08:09:03+00:00",
+  "timing_ms": {
+    "total": 7.12,
+    "retrieval": 6.17,
+    "llm": 0.0,
+    "tool": 0.0
+  }
+}

@@ -1,0 +1,23 @@
+# Local runtime state
+.venv/
+.tmp/
+data/
+dist/
+.env
+local_models/
+knowledge/uploads/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

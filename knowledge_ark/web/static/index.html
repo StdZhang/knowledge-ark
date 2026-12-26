@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#112620">
+  <meta name="description" content="知源 Knowledge Ark：本地可运行的 Agent + RAG 企业知识助手。每条回答都有出处。">
+  <title>知源 · Knowledge Ark</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16M8 9h3M8 13h3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.2 6.4M20 4v7h-7"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1 5.5-.5 8 1.5 2.5-2 5-2.5 8-1.5v13c-3-1-5.5-.5-8 1.5-2.5-2-5-2.5-8-1.5z"/><path d="M12 7v13"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v9a2 2 0 002 2h2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 6H5v13h13v-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l1.7 5.8 5.8 1.7-5.8 1.7L12 17.5l-1.7-5.8L4.5 10l5.8-1.7z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 00-5 5L4 17l3 3 5.5-5.5a4 4 0 005-5l-2.5 2.5-2.5-2.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 9v5M12 17v.2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 13h5l1.5 3h3L15 13h5"/></symbol>
+  </svg>
+
+  <div class="login-layer" id="loginScreen">
+    <div class="login-panel">
+      <section class="login-hero">
+        <div class="login-brand">
+          <div class="brand-mark" aria-hidden="true">知</div>
+          <div class="brand-copy">
+            <div class="brand-name">知源</div>
+            <div class="brand-en">KNOWLEDGE ARK</div>
+          </div>
+        </div>
+        <div class="login-hero-copy">
+          <span class="eyebrow">LOCAL-FIRST KNOWLEDGE ASSISTANT</span>
+          <h1>能查制度，<br>也能<em>聊两句。</em></h1>
+          <p>先把散落的资料变成有出处的答案；也能像同事一样，和你正常聊聊天。</p>
+        </div>
+        <ul class="login-points">
+          <li><span>01</span><div><strong>员工</strong><small>可以提问、查看资料全文，并跟进转给经理的问题</small></div></li>
+          <li><span>02</span><div><strong>经理 / 老板</strong><small>额外拥有上传、删除资料与重建索引的权限</small></div></li>
+          <li><span>03</span><div><strong>本地保存</strong><small>账号、会话和资料都只写入这台电脑</small></div></li>
+        </ul>
+        <p class="login-foot"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>本地登录 · 不向云端上传资料</p>
+      </section>
+      <section class="login-card">
+        <div class="login-card-head">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h2>登录知源</h2>
+          <p>选择账号进入。不同角色看到的入口不同，权限由服务端校验。</p>
+        </div>
+        <form class="login-form" id="loginForm" autocomplete="on">
+          <label class="login-field" for="loginUsername">
+            <span>账号</span>
+            <input id="loginUsername" name="username" type="text" autocomplete="username" spellcheck="false" placeholder="例如 employee" maxlength="32" required>
+          </label>
+          <label class="login-field" for="loginPassword">
+            <span>密码</span>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" maxlength="128" required>
+          </label>
+          <p class="login-error" id="loginError" role="alert" hidden></p>
+          <button class="login-submit" id="loginSubmit" type="submit">
+            <span id="loginSubmitLabel">登录</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </form>
+        <div class="login-demo" id="loginDemo" hidden>
+          <div class="login-demo-head"><span>演示账号</span><small>点击自动填入，方便本地验收</small></div>
+          <div class="login-demo-grid" id="loginDemoAccounts"></div>
+        </div>
+        <p class="login-note">这是本地演示账号体系。正式使用前请修改 .env 中的默认密码，并仅在本机或可信网络运行。</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell inspector-open" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="导航">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">知</div>
+        <div class="brand-copy">
+          <div class="brand-name">知源</div>
+          <div class="brand-en">KNOWLEDGE ARK</div>
+        </div>
+        <button class="icon-btn sidebar-close mobile-only" id="sidebarClose" type="button" aria-label="关闭导航">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="brand-tagline">让每个回答，都有出处。</div>
+
+      <button class="new-chat" id="newChatBtn" type="button">
+        <span class="new-chat-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+        <span>新建对话</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="questions-btn" id="questionsBtn" type="button">
+        <span class="questions-btn-icon"><svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg></span>
+        <span class="questions-btn-copy">
+          <strong id="questionsBtnLabel">我的提问</strong>
+          <small id="questionsBtnSub">问题进展与经理回复</small>
+        </span>
+        <svg class="icon questions-btn-arrow" aria-hidden="true"><use href="#i-chevron"></use></svg>
+      </button>
+
+      <div class="side-section sessions-section">
+        <div class="side-label"><span>最近对话</span><span class="side-count" id="sessionCount">0</span></div>
+        <nav class="session-list" id="sessionList" aria-label="对话历史"></nav>
+      </div>
+
+      <section class="kb-card" aria-label="知识库状态">
+        <div class="kb-card-top">
+          <span class="kb-kicker">本地知识库</span>
+          <span class="kb-state" id="kbState"><i></i>就绪</span>
+        </div>
+        <div class="kb-metrics">
+          <strong id="docCount">–</strong><span>份资料</span><em></em>
+          <strong id="chunkCount">–</strong><span>个片段</span>
+        </div>
+        <div class="kb-actions">
+          <button class="btn-quiet" id="openDocsBtn" type="button">管理资料</button>
+          <button class="btn-quiet" id="reindexBtn" type="button">重新索引</button>
+        </div>
+      </section>
+
+      <div class="sidebar-foot">
+        <span class="local-dot"></span>
+        <span>仅在本机运行与存储</span>
+        <span class="side-version" id="versionText">v1.0.0</span>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn" type="button" aria-label="打开导航">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="topbar-context">
+          <span class="topbar-title" id="pageTitle">新对话</span>
+          <span class="topbar-mode" id="modeLabel">离线抽取模式</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-badge"><i></i><span id="modeBadge">LOCAL · EXTRACTIVE</span></span>
+          <button class="icon-btn inspector-toggle" id="inspectorToggle" type="button" aria-label="显示或隐藏证据面板" title="显示或隐藏证据面板">
+            <svg class="icon" aria-hidden="true"><use href="#i-panel"></use></svg>
+            <span class="count-dot" id="evidenceCount">0</span>
+          </button>
+          <span class="topbar-sep"></span>
+          <div class="user-chip" id="userChip" title="当前登录用户">
+            <span class="user-chip-avatar" id="userAvatar">员</span>
+            <div class="user-chip-meta"><strong id="userName">员工</strong><small id="userRole">员工</small></div>
+          </div>
+          <button class="icon-btn" id="logoutBtn" type="button" aria-label="退出登录" title="退出登录">
+            <svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
+          </button>
+          <span class="topbar-sep"></span>
+          <button class="avatar-btn" id="aboutBtn" type="button" aria-label="关于知源">知</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="chat-area" aria-label="对话">
+          <div class="chat-scroll" id="chatScroll">
+            <section class="welcome" id="welcome">
+              <div class="welcome-inner">
+                <div class="welcome-kicker"><span></span>AGENT + RAG · LOCAL FIRST</div>
+                <h1>把散落的资料，<br>变成<em>有出处</em>的答案。</h1>
+                <p class="welcome-copy">
+                  知源连接你的私有知识库：先检索、再判断，必要时调用工具。
+                  每一条结论，都能回到原文核对。
+                </p>
+                <div class="chat-hint">
+                  <span class="chat-hint-mark"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+                  <span>不止查制度：也可以说「你好」「讲个笑话」「我今天有点累」，知源会正常陪你聊。</span>
+                </div>
+
+                <div class="pipeline" aria-label="工作流程">
+                  <div class="pipeline-step">
+                    <span class="pipeline-no">01</span>
+                    <div><strong>多格式入库</strong><small>切片 · 标题感知</small></div>
+                  </div>
+                  <span class="pipeline-arrow">→</span>
+                  <div class="pipeline-step">
+                    <span class="pipeline-no">02</span>
+                    <div><strong>混合检索</strong><small>BM25 + 向量</small></div>
+                  </div>
+                  <span class="pipeline-arrow">→</span>
+                  <div class="pipeline-step">
+                    <span class="pipeline-no">03</span>
+                    <div><strong>带证作答</strong><small>引用 · 证据不足即拒答</small></div>
+                  </div>
+                  <span class="pipeline-arrow">→</span>
+                  <div class="pipeline-step">
+                    <span class="pipeline-no">04</span>
+                    <div><strong>工具兜底</strong><small>ReAct · 可追溯轨迹</small></div>
+                  </div>
+                </div>
+
+                <div class="prompt-head">
+                  <span>从一个问题开始</span>
+                  <small>点击卡片，或在下方直接输入</small>
+                </div>
+                <div class="prompt-grid" id="promptGrid">
+                  <button class="prompt-card" type="button" data-question="员工入职满一年后，每年有几天年假？">
+                    <span class="prompt-tag"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>制度问答</span>
+                    <p>员工入职满一年后，每年有几天年假？</p>
+                    <small>从员工手册里找到准确条款</small>
+                    <span class="prompt-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+                  </button>
+                  <button class="prompt-card" type="button" data-question="在北京出差，住宿费上限是多少？">
+                    <span class="prompt-tag prompt-tag-warm"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>差旅标准</span>
+                    <p>在北京出差，住宿费上限是多少？</p>
+                    <small>跨资料检索，并定位到具体章节</small>
+                    <span class="prompt-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+                  </button>
+                  <button class="prompt-card" type="button" data-question="请计算 (1280 * 0.85 + 60) / 2 等于多少？">
+                    <span class="prompt-tag prompt-tag-blue"><svg class="icon" aria-hidden="true"><use href="#i-tool"></use></svg>工具调用</span>
+                    <p>请计算 (1280 * 0.85 + 60) / 2 等于多少？</p>
+                    <small>证据不足时，让 Agent 调用安全计算器</small>
+                    <span class="prompt-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+                  </button>
+                  <button class="prompt-card" type="button" data-question="公司是否在火星设有研发中心？">
+                    <span class="prompt-tag prompt-tag-rose"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>证据边界</span>
+                    <p>公司是否在火星设有研发中心？</p>
+                    <small>没有依据时，看它如何克制地拒答</small>
+                    <span class="prompt-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+                  </button>
+                </div>
+
+                <div class="trust-row">
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>资料不出本机</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>每条结论可溯源</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>过程可复盘</span>
+                </div>
+              </div>
+            </section>
+            <div class="messages" id="messages" aria-live="polite"></div>
+          </div>
+
+          <div class="composer-dock">
+            <form class="composer" id="composer" autocomplete="off">
+              <label class="sr-only" for="questionInput">输入你的问题</label>
+              <textarea id="questionInput" rows="1" maxlength="4000" placeholder="向知源提问，答案会附上出处…" spellcheck="false"></textarea>
+              <div class="composer-tools">
+                <div class="composer-caption">
+                  <span class="composer-dot"></span>
+                  <span id="composerMode">离线抽取模式 · 回答附引用</span>
+                </div>
+                <button class="send-btn" id="sendBtn" type="submit" aria-label="发送问题">
+                  <span id="sendLabel">发送</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                </button>
+              </div>
+            </form>
+            <p class="footnote">涉及公司资料时，知源只依据检索结果作答并附出处；日常交流则自然回应。</p>
+          </div>
+        </section>
+
+        <aside class="inspector" id="inspector" aria-label="证据与执行轨迹">
+          <div class="inspector-head">
+            <div>
+              <span class="eyebrow">OBSERVABILITY</span>
+              <h2>证据与轨迹</h2>
+            </div>
+            <button class="icon-btn mobile-only" id="inspectorClose" type="button" aria-label="关闭证据面板">
+              <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+          <div class="inspector-tabs" role="tablist" aria-label="详情类型">
+            <button class="inspector-tab active" type="button" role="tab" data-tab="evidence" aria-selected="true">
+              证据 <span id="citationCount">0</span>
+            </button>
+            <button class="inspector-tab" type="button" role="tab" data-tab="trace" aria-selected="false">
+              执行轨迹 <span id="traceCount">0</span>
+            </button>
+          </div>
+          <div class="inspector-scroll" id="inspectorScroll">
+            <div class="inspector-pane active" id="evidencePane"></div>
+            <div class="inspector-pane" id="tracePane"></div>
+          </div>
+          <div class="inspector-foot">
+            <span class="mini-pipeline"><i>BM25</i><b>+</b><i>Vector</i><b>→</b><i>RRF</i></span>
+            <span>可追溯 · 可复核</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="scrim inspector-scrim" id="inspectorScrim" aria-hidden="true"></div>
+
+  <div class="modal-layer" id="docsModal" hidden>
+    <div class="modal-backdrop" data-close-modal="docsModal"></div>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="docsTitle">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">KNOWLEDGE LIBRARY</span>
+          <h2 id="docsTitle">管理知识库</h2>
+          <p id="docsSubtitle">上传资料或移除旧文档。每次变动都会重新建立本地索引。</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="docsModal" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div id="docsListView">
+          <div class="docs-readonly-note" id="docsReadOnlyNote" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+            <span>当前是员工只读视图：可以查看资料全文；上传、删除和重新索引仅限老板或经理。</span>
+          </div>
+          <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="上传资料">
+            <input id="fileInput" type="file" multiple tabindex="-1" accept=".md,.markdown,.txt,.rst,.log,.csv,.tsv,.json,.html,.htm,.docx,.xlsx,.pptx,.pdf">
+            <div class="upload-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></div>
+            <div class="upload-copy">
+              <strong>把资料拖到这里，或点击选择文件</strong>
+              <span>支持 Markdown、TXT、PDF、Word、Excel、PowerPoint、CSV、JSON、HTML · 单文件不超过 <b id="uploadLimit">12 MB</b> · 仅老板 / 经理可上传</span>
+            </div>
+            <span class="upload-action">选择文件</span>
+          </div>
+          <div class="upload-progress" id="uploadProgress" hidden></div>
+
+          <div class="docs-toolbar">
+            <div>
+              <strong id="docsSummary">0 份资料</strong>
+              <span id="docsSummarySub">尚未建立索引</span>
+            </div>
+            <button class="btn-small" id="modalReindexBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>重新索引
+            </button>
+          </div>
+          <div class="index-errors" id="indexErrors" hidden></div>
+          <div class="docs-list" id="docsList"></div>
+        </div>
+
+        <div id="docReaderView" hidden>
+          <button class="reader-back" id="docReaderBack" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回资料列表
+          </button>
+          <div class="reader-head">
+            <span class="eyebrow">DOCUMENT READER</span>
+            <h3 id="docReaderTitle"></h3>
+            <p id="docReaderSource"></p>
+            <div class="doc-meta" id="docReaderMeta"></div>
+          </div>
+          <div class="reader-content" id="docReaderChunks"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="questionsModal" hidden>
+    <div class="modal-backdrop" data-close-modal="questionsModal"></div>
+    <section class="modal questions-modal" role="dialog" aria-modal="true" aria-labelledby="questionsTitle">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">QUESTION DESK</span>
+          <h2 id="questionsTitle">我的提问</h2>
+          <p id="questionsSubtitle">资料里没找到的问题会转给经理，回复会出现在这里。</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="questionsModal" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body questions-body" id="questionsBody"></div>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="aboutModal" hidden>
+    <div class="modal-backdrop" data-close-modal="aboutModal"></div>
+    <section class="modal about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">ABOUT KNOWLEDGE ARK</span>
+          <h2 id="aboutTitle">关于知源</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="aboutModal" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body about-body">
+        <div class="about-lead">
+          <div class="about-mark">知</div>
+          <div>
+            <strong>知源 Knowledge Ark <span id="aboutVersion">v1.0.0</span></strong>
+            <p>一个本地优先、可复盘、可扩展的 Agent + RAG 企业知识助手参考实现。</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div><span>生成模式</span><strong id="aboutMode">离线抽取模式</strong></div>
+          <div><span>向量模式</span><strong id="aboutEmbedding">本地哈希向量</strong></div>
+          <div><span>已启用工具</span><strong id="aboutTools">–</strong></div>
+          <div><span>数据位置</span><strong id="aboutDocsDir">knowledge/</strong></div>
+        </div>
+        <div class="about-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>默认离线模式不调用大模型：它会从检索到的原文中抽取句子并附上引用，也能完成日常寒暄与小对话。配置 Ollama 或 OpenAI 兼容服务后，同一套流程会切换为生成式 RAG、通用对话与工具调用 Agent，仍保留本地引用校验与执行轨迹。</p>
+        </div>
+        <div class="about-links">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>默认仅监听 127.0.0.1</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>账号、会话与索引只写入本机</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>学习文档见 docs/LEARNING_GUIDE.md</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">知源的网页界面需要启用 JavaScript。</div></noscript>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

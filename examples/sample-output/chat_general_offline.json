@@ -1,0 +1,77 @@
+{
+  "question": "李白是谁？",
+  "session_id": null,
+  "resolved_query": "李白是谁？",
+  "answer": "这个超出我离线能聊的范围了，没接模型，答不了准话。可以换个我帮得上的话题。",
+  "answer_mode": "offline_chat",
+  "route": "chat",
+  "citations": [],
+  "evidence": [
+    {
+      "chunk_id": "chk_e13eb6a02df2",
+      "doc_id": "doc_ddac1de396",
+      "title": "星禾科技员工手册",
+      "source": "01-employee-handbook.md",
+      "heading": "星禾科技员工手册 > 远程办公",
+      "text": "员工每月可申请最多 2 天远程办公，需提前 1 个工作日获得直属主管批准。涉及机密数据的岗位应在公司批准的虚拟桌面或加密设备上办公，不得使用个人设备直接访问机密系统。",
+      "ordinal": 2,
+      "bm25_rank": null,
+      "vector_rank": 0,
+      "bm25_score": 0.0,
+      "vector_score": 0.10485,
+      "score": 0.00738,
+      "ref": null
+    }
+  ],
+  "web_results": [],
+  "retrieval": {
+    "coverage": 0.0,
+    "lexical_sufficient": false,
+    "sufficient": false,
+    "reason": "关键词覆盖不足（0%），缺少：李白",
+    "returned": 1,
+    "top_k": 5
+  },
+  "trace": [
+    {
+      "step": 1,
+      "kind": "retrieve",
+      "label": "混合检索",
+      "detail": "召回 1 个片段；关键词覆盖不足（0%），缺少：李白",
+      "duration_ms": 4.65,
+      "data": {
+        "top_k": 5,
+        "returned": 1,
+        "coverage": 0.0,
+        "sufficient": false,
+        "matched_units": 0,
+        "query_units": 2
+      }
+    },
+    {
+      "step": 2,
+      "kind": "intent",
+      "label": "切换为日常对话",
+      "detail": "知识库证据不足；判断为“日常话题”，不按企业制度问题拒答",
+      "duration_ms": 0.0,
+      "data": {
+        "intent": "general"
+      }
+    },
+    {
+      "step": 3,
+      "kind": "answer",
+      "label": "自然对话",
+      "detail": "识别为“日常话题”，由离线小对话引擎回应",
+      "duration_ms": 1.12
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-12-26T08:09:05+00:00",
+  "timing_ms": {
+    "total": 6.39,
+    "retrieval": 4.65,
+    "llm": 0.0,
+    "tool": 0.0
+  }
+}

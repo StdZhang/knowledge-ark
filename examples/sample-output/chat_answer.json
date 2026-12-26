@@ -1,0 +1,46 @@
+{
+  "question": "你好！",
+  "session_id": null,
+  "resolved_query": "你好！",
+  "answer": "来了。今天怎么样？",
+  "answer_mode": "offline_chat",
+  "route": "chat",
+  "citations": [],
+  "evidence": [],
+  "web_results": [],
+  "retrieval": {
+    "coverage": 0.0,
+    "lexical_sufficient": false,
+    "sufficient": false,
+    "reason": "日常问候，不检索知识库",
+    "returned": 0,
+    "top_k": 5
+  },
+  "trace": [
+    {
+      "step": 1,
+      "kind": "intent",
+      "label": "识别为日常对话",
+      "detail": "日常问候；轻松交流，不强制引用知识库",
+      "duration_ms": 0.0,
+      "data": {
+        "intent": "greeting"
+      }
+    },
+    {
+      "step": 2,
+      "kind": "answer",
+      "label": "自然对话",
+      "detail": "识别为“日常问候”，由离线小对话引擎回应",
+      "duration_ms": 1.73
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-12-26T08:09:04+00:00",
+  "timing_ms": {
+    "total": 2.57,
+    "retrieval": 0.0,
+    "llm": 0.0,
+    "tool": 0.0
+  }
+}

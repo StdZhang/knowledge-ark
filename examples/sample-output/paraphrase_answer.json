@@ -1,0 +1,143 @@
+{
+  "question": "在北京出差住酒店，一晚最多能报多少钱？",
+  "session_id": null,
+  "resolved_query": "在北京出差住酒店，一晚最多能报多少钱？",
+  "answer": "根据《差旅与费用报销制度》中的相关内容：\n- 北京、上海、广州、深圳等一线城市，每人每晚住宿费上限为 600 元； [1]\n- 新一线城市和省会城市每人每晚住宿费上限为 450 元； [1]",
+  "answer_mode": "extractive_rag",
+  "route": "rag",
+  "citations": [
+    {
+      "chunk_id": "chk_bd90ee81d37c",
+      "doc_id": "doc_562409fae1",
+      "title": "差旅与费用报销制度",
+      "source": "03-travel-expenses.md",
+      "heading": "差旅与费用报销制度 > 住宿标准",
+      "text": "住宿费按出差城市分级控制。北京、上海、广州、深圳等一线城市，每人每晚住宿费上限为 600 元；新一线城市和省会城市每人每晚住宿费上限为 450 元；其他城市每人每晚住宿费上限为 350 元。\n\n超出部分由个人承担；因展会或旺季确需超标的，应在预订前取得部门负责人书面批准。",
+      "ordinal": 2,
+      "bm25_rank": 0,
+      "vector_rank": 0,
+      "bm25_score": 22.20091,
+      "vector_score": 0.26868,
+      "score": 0.01639,
+      "ref": 1
+    }
+  ],
+  "evidence": [
+    {
+      "chunk_id": "chk_bd90ee81d37c",
+      "doc_id": "doc_562409fae1",
+      "title": "差旅与费用报销制度",
+      "source": "03-travel-expenses.md",
+      "heading": "差旅与费用报销制度 > 住宿标准",
+      "text": "住宿费按出差城市分级控制。北京、上海、广州、深圳等一线城市，每人每晚住宿费上限为 600 元；新一线城市和省会城市每人每晚住宿费上限为 450 元；其他城市每人每晚住宿费上限为 350 元。\n\n超出部分由个人承担；因展会或旺季确需超标的，应在预订前取得部门负责人书面批准。",
+      "ordinal": 2,
+      "bm25_rank": 0,
+      "vector_rank": 0,
+      "bm25_score": 22.20091,
+      "vector_score": 0.26868,
+      "score": 0.01639,
+      "ref": 1
+    },
+    {
+      "chunk_id": "chk_cf144f151469",
+      "doc_id": "doc_562409fae1",
+      "title": "差旅与费用报销制度",
+      "source": "03-travel-expenses.md",
+      "heading": "差旅与费用报销制度 > 出差申请",
+      "text": "员工出差前应至少提前 2 个工作日在 OA 提交出差申请，写明目的地、起止日期、事由和预算，经直属主管批准。紧急出差可先通过邮件或即时通讯取得直属主管同意，并在返岗后 1 个工作日内补交申请。",
+      "ordinal": 0,
+      "bm25_rank": 3,
+      "vector_rank": 1,
+      "bm25_score": 6.31761,
+      "vector_score": 0.17575,
+      "score": 0.01585,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_82e339c58e0f",
+      "doc_id": "doc_562409fae1",
+      "title": "差旅与费用报销制度",
+      "source": "03-travel-expenses.md",
+      "heading": "差旅与费用报销制度 > 餐补标准",
+      "text": "出差期间按自然日发放餐补，标准为每人每天 80 元。餐补随差旅报销一并提交，不需要提供餐饮发票；由公司统一安排用餐的餐次，每餐扣减 30 元。",
+      "ordinal": 3,
+      "bm25_rank": 4,
+      "vector_rank": 3,
+      "bm25_score": 5.37843,
+      "vector_score": 0.10195,
+      "score": 0.01549,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_dd954a0b62f0",
+      "doc_id": "doc_562409fae1",
+      "title": "差旅与费用报销制度",
+      "source": "03-travel-expenses.md",
+      "heading": "差旅与费用报销制度 > 特殊费用",
+      "text": "因公产生的签证费、保险费和必需的行李托运费可以报销，须在报销单中注明用途。个人消费、家属同行费用和因私延住产生的费用不予报销。",
+      "ordinal": 5,
+      "bm25_rank": 7,
+      "vector_rank": 2,
+      "bm25_score": 3.46258,
+      "vector_score": 0.11815,
+      "score": 0.01523,
+      "ref": null
+    },
+    {
+      "chunk_id": "chk_19a9a90c0ab2",
+      "doc_id": "doc_fb16c177f3",
+      "title": "10-training-catalog",
+      "source": "10-training-catalog.xlsx",
+      "heading": "工作表：外部培训",
+      "text": "项目 | 规定\n报销上限 | 每人每年 3000 元\n申请条件 | 入职满 6 个月，且上一年度绩效达到 B 及以上\n审批流程 | 直属主管、部门负责人、人力资源部\n服务期 | 单次报销超过 1500 元需签署 12 个月服务期协议",
+      "ordinal": 1,
+      "bm25_rank": 1,
+      "vector_rank": null,
+      "bm25_score": 9.66798,
+      "vector_score": 0.0,
+      "score": 0.00887,
+      "ref": null
+    }
+  ],
+  "web_results": [],
+  "retrieval": {
+    "coverage": 1.0,
+    "lexical_sufficient": true,
+    "sufficient": true,
+    "reason": "前 3 个片段覆盖 100% 的关键词、50% 的词组",
+    "returned": 5,
+    "top_k": 5
+  },
+  "trace": [
+    {
+      "step": 1,
+      "kind": "retrieve",
+      "label": "混合检索",
+      "detail": "召回 5 个片段；前 3 个片段覆盖 100% 的关键词、50% 的词组",
+      "duration_ms": 4.67,
+      "data": {
+        "top_k": 5,
+        "returned": 5,
+        "coverage": 1.0,
+        "sufficient": true,
+        "matched_units": 12,
+        "query_units": 12
+      }
+    },
+    {
+      "step": 2,
+      "kind": "answer",
+      "label": "抽取式作答",
+      "detail": "从证据中选取原句，共引用 1 个片段",
+      "duration_ms": 0.87
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-12-26T08:09:05+00:00",
+  "timing_ms": {
+    "total": 6.32,
+    "retrieval": 4.67,
+    "llm": 0.0,
+    "tool": 0.0
+  }
+}

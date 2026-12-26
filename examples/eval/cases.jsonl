@@ -1,0 +1,23 @@
+{"id":"q01","question":"员工入职满一年后，每年有几天年假？","expected_source":"02-leave-and-attendance.md","expected_terms":["5 天"]}
+{"id":"q02","question":"带薪病假每年有几天？","expected_source":"02-leave-and-attendance.md","expected_terms":["10 天"]}
+{"id":"q03","question":"迟到 30 分钟以内如何计假？","expected_source":"02-leave-and-attendance.md","expected_terms":["0.5 天事假"]}
+{"id":"q04","question":"年假未休完会折算成现金吗？","expected_source":"02-leave-and-attendance.md","expected_terms":["不折算为现金"]}
+{"id":"q05","question":"在北京出差，住宿费上限是多少？","expected_source":"03-travel-expenses.md","expected_terms":["600 元"]}
+{"id":"q06","question":"出差餐补每天是多少钱？","expected_source":"03-travel-expenses.md","expected_terms":["80 元"]}
+{"id":"q07","question":"报销申请应在出差结束后多少个工作日内提交？","expected_source":"03-travel-expenses.md","expected_terms":["15 个工作日"]}
+{"id":"q08","question":"员工每月可以申请几天远程办公？","expected_source":"01-employee-handbook.md","expected_terms":["2 天"]}
+{"id":"q09","question":"采购金额达到多少需要三家比价？","expected_source":"04-procurement-and-contracts.md","expected_terms":["5,000 元"]}
+{"id":"q10","question":"发现密码泄露后应该怎么做？","expected_source":"05-information-security.md","expected_terms":["停用相关会话","修改密码"]}
+{"id":"q11","question":"访客进入研发区需要什么手续？","expected_source":"05-information-security.md","expected_terms":["登记","佩戴访客证","全程陪同"]}
+{"id":"q12","question":"新员工入职当天会办理哪些账号和物品？","expected_source":"06-onboarding-guide.md","expected_terms":["工牌","OA","代码仓库账号"]}
+{"id":"q13","question":"项目延期超过多少个工作日必须升级到 PMO？","expected_source":"07-project-delivery.md","expected_terms":["10 个工作日"]}
+{"id":"q14","question":"A 级项目结项后多久内完成复盘？","expected_source":"07-project-delivery.md","expected_terms":["10 个工作日"]}
+{"id":"q15","question":"每位员工每月办公用品申领金额上限是多少？","expected_source":"09-office-supplies.docx","expected_terms":["200 元"]}
+{"id":"q16","question":"新员工必修培训应在入职多久内完成？","expected_source":"10-training-catalog.xlsx","expected_terms":["30 天"]}
+{"id":"q17","question":"季度全员会一般在什么时候举行？","expected_source":"11-quarterly-townhall.pptx","expected_terms":["最后一个周五","15:00"]}
+{"id":"q18","question":"出差航班延误超过 4 小时，产生的合理改签费如何报销？","expected_source":"12-travel-irregularities.pdf","expected_terms":["航空公司证明","航班异常"]}
+{"id":"q19","question":"航班延误期间的住宿费受住宿分级上限限制吗？","expected_source":"12-travel-irregularities.pdf","expected_terms":["不受住宿分级上限限制"]}
+{"id":"q20","question":"外部培训每人每年报销上限是多少？","expected_source":"10-training-catalog.xlsx","expected_terms":["3000 元"]}
+{"id":"q21","question":"公司是否在火星设有研发中心？","expect_refusal":true}
+{"id":"q22","question":"CEO 的生日是哪一天？","expect_refusal":true}
+{"id":"q23","question":"外卖报销标准是多少？","expect_refusal":true}

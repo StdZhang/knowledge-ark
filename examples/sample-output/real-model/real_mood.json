@@ -1,0 +1,46 @@
+{
+  "question": "今天有点累",
+  "session_id": null,
+  "resolved_query": "今天有点累",
+  "answer": "歇会儿，别急着做事。",
+  "answer_mode": "llm_chat",
+  "route": "chat",
+  "citations": [],
+  "evidence": [],
+  "web_results": [],
+  "retrieval": {
+    "coverage": 0.0,
+    "lexical_sufficient": false,
+    "sufficient": false,
+    "reason": "情绪倾诉，不检索知识库",
+    "returned": 0,
+    "top_k": 5
+  },
+  "trace": [
+    {
+      "step": 1,
+      "kind": "intent",
+      "label": "识别为日常对话",
+      "detail": "情绪倾诉；轻松交流，不强制引用知识库",
+      "duration_ms": 0.0,
+      "data": {
+        "intent": "mood"
+      }
+    },
+    {
+      "step": 2,
+      "kind": "answer",
+      "label": "日常对话",
+      "detail": "识别为“情绪倾诉”，由通用对话模型自然回复",
+      "duration_ms": 1270.62
+    }
+  ],
+  "warnings": [],
+  "created_at": "2026-12-26T08:09:13+00:00",
+  "timing_ms": {
+    "total": 1270.93,
+    "retrieval": 0.0,
+    "llm": 1270.62,
+    "tool": 0.0
+  }
+}

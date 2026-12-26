@@ -1,0 +1,161 @@
+{
+  "baseUrl": "http://127.0.0.1:8765",
+  "login": {
+    "heading": "登录知源",
+    "accounts": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "appHidden": true
+  },
+  "manager": {
+    "home": {
+      "role": "经理",
+      "name": "李经理",
+      "docsButton": "管理资料",
+      "reindexHidden": false
+    },
+    "landing": {
+      "title": "知源 · Knowledge Ark",
+      "docCount": "12",
+      "chunkCount": "53",
+      "promptCards": 4,
+      "chatHint": "不止查制度：也可以说「你好」「讲个笑话」「我今天有点累」，知源会正常陪你聊。",
+      "overflow": false
+    },
+    "rag": {
+      "answer": "入职满一年后，每年有 5 天年假 1。",
+      "answerMode": "生成式 RAG · 已校验引用",
+      "status": "已引用 1 个证据片段",
+      "citeRefs": 1,
+      "evidenceText": "回答引用的证据\n编号与正文中的引用对应，可回到原文核对\n关键词覆盖 90%\n1\n员工假期与考勤制度\n员工假期与考勤制度 > 年假 · 02-leave-and-attendance.md\n员工入职满一年但不满十年，每年享有 5 天年假；入职满十年但不满二十年，每年享有 10 天年假；入职满二十年，每年享有 15 天年假。年假以自然年为单位计算。\n\n年假不结转至下一自然年。确因公司项目原因未休完的，经部门负责人和人力资源部批准，可延至次年 3 月 31 日前使用，逾期不折算为现金。\n融合 0.0164\nBM25 21.160 · #1\n向量 0.332 · #1\n复制出处\n其他召回片段（4）",
+      "traceText": "\n      \n      RAG 带证作答总耗时 2.13 s检索 6 ms模型 2.09 s\n      \n          \n            \n            \n              \n                混合检索\n                6 ms\n              \n              召回 5 个片段；前 3 个片段覆盖 90% 的关键词、64% 的词组\n              \n            \n          \n          \n            \n            \n              \n                生成式 RAG 作答\n                2.09 s\n              \n              模型回答通过本地引用校验，引用 1 个片段\n              \n            \n          "
+    },
+    "citationFlash": true,
+    "tool": {
+      "answer": "计算结果是 574",
+      "answerMode": "ReAct Agent · 工具调用",
+      "status": "已调用工具 · 安全计算器",
+      "citeRefs": 0,
+      "evidenceText": "\n        \n          \n          本次通过工具完成\n          结果来自计算、时间、天气或联网工具，执行细节见“执行轨迹”。\n        \n        \n          其他召回片段（5）\n          \n      \n        \n          ·\n          \n            员工假期与考勤制度\n            员工假期与考勤制度 > 年假 · 02-leave-and-attendance.md\n          \n        \n        员工入职满一年但不满十年，每年享有 5 天年假；入职满十年但不满二十年，每年享有 10 天年假；入职满二十年，每年享有 15 天年假。年假以自然年为单位计算。\n\n年假不结转至下一自然年。确因公司项目原因未休完的，经部门负责人和人力资源部批准，可延至次年 3 月 31 日前使用，逾期不折算为现金。\n        \n          融合 0.0090BM25 3.147 · #1向量 0.000\n          复制出处\n        \n      \n      \n        \n          ·\n          \n            新员工入职指南\n            新员工入职指南 > 试用期与转正 · 06-onboarding-guide.md\n          \n        \n        试用期一般为 3 个月，研发岗位为 6 个月。试用期结束前 10 个工作日，员工应在 OA 提交转正申请，并附 30/60/90 天目标完成情况。直属主管和部门负责人应在 5 个工作日内完成评价，人力资源部复核后发出转正结果。\n        \n          融合 0.0089BM25 3.060 · #2向量 0.000\n          复制出处\n        \n      \n      \n        \n          ·\n          \n            新员工入职指南\n            新员工入职指南 > 入职第一天 · 06-onboarding-guide.md\n          \n        \n        新员工应在入职当天 9:30 到前台报到。人力资源部会办理工牌，发放办公电脑，并开通邮箱、OA、即时通讯和代码仓库账号；直属主管会安排一名导师（Buddy），并在入职 3 个工作日内与员工共同制定 30/60/90 天目标。\n\n尚未取得工牌前，员工应在前台登记后由导师或招聘专员陪同进入办公区。\n        \n          融合 0.0087BM25 2.687 · #3向量 0.000\n          复制出处\n        \n      \n      \n        \n          ·\n          \n            10-training-catalog\n            工作表：新员工必修课 · 10-training-catalog.xlsx\n          \n        \n        培训项目 | 课程 | 学时 | 完成时限 | 负责部门\n新员工必修培训 | 信息安全基础 | 2 | 入职 30 天内 | 信息安全团队\n新员工必修培训 | 产品概览 | 1.5 | 入职 30 天内 | 产品部\n新员工必修培训 | 研发规范 | 2 | 入职 30 天内 | 研发效能部\n新员工必修培训 | 合规与商业行为 | 1 | 入职 30 天内 | 法务合规部\n说明 | 新员工必修培训须在入职 30 天内全部完成，未按期完成将暂停代码仓库权限。\n        \n          融合 0.0086BM25 1.991 · #4向量 0.000\n          复制出处\n        \n      \n      \n        \n          ·\n          \n            11-quarterly-townhall\n            第 2 页 · 11-quarterly-townhall.pptx\n          \n        \n        时间与形式\n每季度最后一个月（3 月、6 月、9 月、12 月）的最后一个周五 15:00 至 16:30 举行季度全员会。\n如遇法定节假日，则提前至前一个工作日同一时间。\n线下主会场在杭州总部三楼培训室，其他办公室同步直播。\n        \n          融合 0.0085BM25 1.647 · #5向量 0.000\n          复制出处\n        \n      \n        ",
+      "traceText": "Agent 工具路径\n总耗时 11.17 s\n检索 1 ms\n模型 11.09 s\n工具 0 ms\n混合检索\n1 ms\n\n召回 5 个片段；关键词覆盖不足（38%），缺少：0.85, 1280, 2, 等于, 请计\n\n工具 · 安全计算器\n8.13 s\n\n(1280*0.85+60)/2 = 574\n\n决策摘要 · 需要调用安全计算器工具计算表达式\nAgent 汇总回答\n2.96 s\n\n在第 2 步调用 final"
+    },
+    "chat": {
+      "answer": "嗨！咋样？",
+      "answerMode": "通用对话 · 自然交流",
+      "status": "日常对话 · 轻松交流",
+      "citeRefs": 0,
+      "evidenceText": "\n        \n          \n          这是一次日常对话\n          日常交流不强制引用知识库。涉及公司制度、流程或数据时，知源仍会先检索并给出原文出处。\n        ",
+      "traceText": "日常对话\n总耗时 668 ms\n检索 0 ms\n模型 650 ms\n识别为日常对话\n\n日常问候；轻松交流，不强制引用知识库\n\n日常对话\n650 ms\n\n识别为“日常问候”，由通用对话模型自然回复"
+    },
+    "paraphrase": {
+      "answer": "北京出差住酒店，一晚最多能报 600 元 1。",
+      "answerMode": "生成式 RAG · 已校验引用",
+      "status": "已引用 1 个证据片段",
+      "citeRefs": 1,
+      "evidenceText": "回答引用的证据\n编号与正文中的引用对应，可回到原文核对\n关键词覆盖 100%\n1\n差旅与费用报销制度\n差旅与费用报销制度 > 住宿标准 · 03-travel-expenses.md\n住宿费按出差城市分级控制。北京、上海、广州、深圳等一线城市，每人每晚住宿费上限为 600 元；新一线城市和省会城市每人每晚住宿费上限为 450 元；其他城市每人每晚住宿费上限为 350 元。\n\n超出部分由个人承担；因展会或旺季确需超标的，应在预订前取得部门负责人书面批准。\n融合 0.0164\nBM25 22.201 · #1\n向量 0.269 · #1\n复制出处\n其他召回片段（4）",
+      "traceText": "\n      \n      RAG 带证作答总耗时 2.33 s检索 1 ms模型 2.31 s\n      \n          \n            \n            \n              \n                混合检索\n                1 ms\n              \n              召回 5 个片段；前 3 个片段覆盖 100% 的关键词、50% 的词组\n              \n            \n          \n          \n            \n            \n              \n                生成式 RAG 作答\n                2.31 s\n              \n              模型回答通过本地引用校验，引用 1 个片段\n              \n            \n          "
+    },
+    "refusal": {
+      "answer": "手头的资料里没找到相关内容，我就不乱猜了。你可以换个更具体的说法，或者把相关文件补进来再问我。",
+      "answerMode": "证据不足 · 已拒答",
+      "status": "证据不足 · 已拒答",
+      "citeRefs": 0,
+      "evidenceText": "\n        \n          \n          本次没有足够证据\n          词组覆盖不足（30%），缺少：中心, 发中, 司在, 在火, 星设, 有研, 火星\n        \n        \n          其他召回片段（5）\n          \n      \n        \n          ·\n          \n            星禾科技公司概况\n            星禾科技公司概况 > 公司简介 · 00-about-company.md\n          \n        \n        星禾科技是一家专注于工业数据智能的虚构企业，总部位于杭州，在上海、深圳和成都设有办公室。公司约有 420 名员工，设有产品、研发、交付、市场、销售、财务和人力资源等部门。\n        \n          融合 0.0164BM25 10.006 · #1向量 0.217 · #1\n          复制出处\n        \n      \n      \n        \n          ·\n          \n            星禾科技公司概况\n            星禾科技公司概况 > 文档约定 · 00-about-company.md\n          \n        \n        制度中的“工作日”指法定工作日，不含周末和法定节假日；“直属主管”指员工在组织架构中的直接汇报对象；“OA”指公司统一的办公自动化系统。若演示条款与真实法律法规不一致，应以真实法律法规和正式劳动合同为准。\n        \n          融合 0.0155BM25 1.843 · #7向量 0.150 · #2\n          复制出处\n        \n      \n      \n        \n          ·\n          \n            星禾科技员工手册\n            星禾科技员工手册 > 入职与试用 · 01-employee-handbook.md\n          \n        \n        新员工入职时由人力资源部办理入职手续并签订劳动合同。试用期一般为 3 个月，研发岗位为 6 个月。试用期结束前 10 个工作日，员工应在 OA 提交转正申请，由直属主管、部门负责人和人力资源部共同评审。\n        \n          融合 0.0152BM25 2.275 · #4向量 0.106 · #8\n          复制出处\n        \n      \n      \n        \n          ·\n          \n            星禾科技公司概况\n            星禾科技公司概况 > 知识库范围 · 00-about-company.md\n          \n        \n        这套资料收录了员工手册、假期与考勤、差旅报销、采购合同、信息安全、新员工入职和项目交付等制度。遇到公司内部流程问题时，可以先在这里检索，再打开引用的原文核对。\n        \n          融合 0.0150BM25 1.938 · #6向量 0.116 · #7\n          复制出处\n        \n      \n      \n        \n          ·\n          \n            星禾科技公司概况\n            星禾科技公司概况 · 00-about-company.md\n          \n        \n        > 本知识库是“知源 Knowledge Ark”项目的演示语料。星禾科技及全部制度均为虚构，仅用于展示 RAG 与 Agent 工作流，不构成真实企业制度或法律意见。\n        \n          融合 0.0150BM25 1.797 · #8向量 0.135 · #5\n          复制出处\n        \n      \n        ",
+      "traceText": "证据不足 · 拒答\n总耗时 540 ms\n检索 1 ms\n模型 499 ms\n混合检索\n1 ms\n\n召回 5 个片段；词组覆盖不足（30%），缺少：中心, 发中, 司在, 在火, 星设, 有研, 火星\n\n模型判定资料不足\n499 ms\n\n生成式模型未从召回片段中得到可靠依据\n\n证据不足，拒绝猜测\n\n模型也判定手头资料里没有能回答这个问题的内容"
+    },
+    "library": {
+      "rows": 12,
+      "summary": "12 份资料",
+      "uploadHidden": false,
+      "reindexHidden": false,
+      "deleteButtons": 12,
+      "readOnlyHidden": true
+    },
+    "reader": {
+      "title": "员工假期与考勤制度",
+      "source": "02-leave-and-attendance.md",
+      "chunks": 6,
+      "text": "片段 1\n员工假期与考勤制度 > 年假\n员工入职满一年但不满十年，每年享有 5 天年假；入职满十年但不满二十年，每年享有 10 天年假；入职满二十年，每年享有 15 天年假。年假以自然年为单位计算。\n\n年假不结转至下一自然年。确因公司项目原因未休完的，经部门负责人和人力资源部批准，可延至次年 3 月 31 日前使用，逾期不折算为现金。\n片段 2\n员工假期与考勤制度 > 带薪病假\n员工每年享有 10 天带薪病假。请病假 1 个工作日以内的，应先告知直属主管；连续请病假超过 1 个工作日的，须在返岗后 2 个工作日内提交正规医院出具的病假证明。超过 10 天的部分按公司薪酬制度执行。\n片段 3\n员"
+    },
+    "questionBoard": {
+      "title": "问题看板",
+      "text": "1\n待经理处理\n0\n待老板处理\n0\n已回复\n0\n高频问题\n待处理\n\n先回复员工；答不了就转给老板\n\n行政与办公\n已转给经理\n1 次 · 1 人\n刚刚\n公司允许带宠物上班吗？\n发起人：小星\n2026-12-26 16:42\n回复员工\n我也答不了，转给老板\n分类统计\n\n共 1 次提问 · 1 位同事\n\n1\n行政与办公 · 1 人\n最近收集\n\n只收集与公司资料相关的问题\n\n公司允许带宠物上班吗？\n行政与办公 · 转给经理 · 小星",
+      "pendingCards": 1
+    },
+    "questionAnswered": {
+      "text": "0\n待经理处理\n0\n待老板处理\n1\n已回复\n0\n高频问题\n待处理\n\n先回复员工；答不了就转给老板\n\n现在没有待处理的问题。\n最近回复\n\n答完的问题可以补充为 FAQ 资料\n\n行政与办公\n1 次 · 1 人\n刚刚\n公司允许带宠物上班吗？\n目前不允许带宠物上班，导盲犬等工作犬按行政流程单独申请。\n— 李经理（经理） · 2026-12-26 16:42\n补充到资料库\n分类统计\n\n共 1 次提问 · 1 位同事\n\n1\n行政与办公 · 1 人\n最近收集\n\n只收集与公司资料相关的问题\n\n公司允许带宠物上班吗？\n行政与办公 · 转给经理 · 小星",
+      "pendingInputs": 0
+    }
+  },
+  "employee": {
+    "home": {
+      "role": "员工",
+      "name": "小星",
+      "docsButton": "查看资料",
+      "reindexHidden": true
+    },
+    "library": {
+      "rows": 12,
+      "uploadHidden": true,
+      "reindexHidden": true,
+      "deleteButtons": 0,
+      "readOnlyHidden": false,
+      "readOnlyText": "当前是员工只读视图：可以查看资料全文；上传、删除和重新索引仅限老板或经理。"
+    },
+    "reader": {
+      "title": "员工假期与考勤制度",
+      "chunks": 6,
+      "hasFullText": true
+    },
+    "forbiddenReindex": {
+      "status": 403,
+      "body": {
+        "error": "仅老板或经理可以上传、删除或重建资料",
+        "status": 403
+      }
+    },
+    "chat": {
+      "answer": "嗨！咋样？",
+      "answerMode": "通用对话 · 自然交流",
+      "status": "日常对话 · 轻松交流",
+      "citeRefs": 0,
+      "evidenceText": "\n        \n          \n          这是一次日常对话\n          日常交流不强制引用知识库。涉及公司制度、流程或数据时，知源仍会先检索并给出原文出处。\n        ",
+      "traceText": "日常对话\n总耗时 681 ms\n检索 0 ms\n模型 633 ms\n识别为日常对话\n\n日常问候；轻松交流，不强制引用知识库\n\n日常对话\n633 ms\n\n识别为“日常问候”，由通用对话模型自然回复"
+    },
+    "ticketNotice": "行政与办公 · 资料里没找到，已转给经理。回复会出现在左侧「我的提问」里。",
+    "pendingQuestion": {
+      "title": "我的提问",
+      "text": "1\n等待回复\n0\n已回复\n1\n我的提问\n我的问题\n\n按最近更新排序\n\n行政与办公\n已转给经理\n刚刚\n公司允许带宠物上班吗？\n提问 1 次 · 1 位同事\n已转给经理，等回复。"
+    },
+    "answeredQuestion": {
+      "title": "我的提问",
+      "text": "0\n等待回复\n1\n已回复\n1\n我的提问\n我的问题\n\n按最近更新排序\n\n行政与办公\n已回复\n刚刚\n公司允许带宠物上班吗？\n提问 1 次 · 1 位同事\n目前不允许带宠物上班，导盲犬等工作犬按行政流程单独申请。\n— 李经理（经理） · 2026-12-26 16:42"
+    }
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 390,
+    "sidebarTransform": "matrix(1, 0, 0, 1, -315, 0)",
+    "inspectorOpen": false,
+    "role": "员工",
+    "promptCards": 4
+  },
+  "pageErrors": [],
+  "screenshots": [
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-login.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-home.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-answer.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-tool.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-chat.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-library.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-document.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-employee-library.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-employee-document.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-question-board.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-my-questions.png",
+    "D:\\Agent Personal AI Assistant\\docs\\screenshots\\ui-mobile.png"
+  ]
+}

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-ark"
+version = "1.0.0"
+description = "知源 Knowledge Ark：本地可运行、可复盘的 Agent + RAG 企业知识助手"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Knowledge Ark contributors" }]
+keywords = ["rag", "agent", "enterprise-search", "skill", "local-first"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+
+[project.scripts]
+knowledge-ark = "knowledge_ark.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["knowledge_ark*"]
+
+[tool.setuptools.package-data]
+"knowledge_ark.web" = ["static/*"]
